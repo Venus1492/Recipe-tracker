@@ -12,7 +12,7 @@
   --line: #e6d9c6;
   --radius: 14px;
   --shadow: 0 4px 16px rgba(120, 70, 30, 0.10);
-  --nav-h: 64px;
+  --nav-h: 89px;
 }
 
 * {
@@ -562,7 +562,7 @@ button:focus-visible,
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: 0px;
   z-index: 100;
   display: flex;
   justify-content: space-around;
@@ -580,6 +580,7 @@ button:focus-visible,
 #menu li {
   flex: 1;
   display: flex;
+  transform: translateY(-25px);
 }
 
 #menu a {
