@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Organiser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main id="app">
+
+    <!-- RECIPE FORM -->
+    <section class="view" id="recipe-form-section">
+
+      <header>
+        <h1>Add a Recipe</h1>
+      </header>
+
+      <form action="#" id="recipe-form">
+
+        <div id="recipe-details">
+
+          <div class="field-row">
+            <label for="recipe-name">Recipe name</label>
+            <input type="text" id="recipe-name" required>
+            <label for="servings">Servings</label>
+            <input type="number" id="servings" min="1" required>
+          </div>
+
+        </div>
+
+        <!-- INGREDIENTS -->
+
+        <div class="form-col">
+          <section id="ingredients-section">
+            <h2>Ingredients</h2>
+            <label for="name">Name</label>
+            <input type="text" id="name">
+            <div class="field-row">
+              <label for="unit">Unit</label>
+              <input type="text" id="unit">
+              <label for="qty">Quantity</label>
+              <input type="number" id="qty">
+            </div>
+            <button type="button" id="add-ingredient-btn">
+              Add Ingredient
+            </button>
+            <ul id="out-ingredients"></ul>
+          </section>
+
+          <!-- IMAGE -->
+          <section id="image-section">
+            <label for="recipe-img">Recipe image</label>
+            <input type="file" id="recipe-img" accept="image/*">
+          </section>
+          <footer id="save-button">
+
+            <button type="submit" id="save-recipe-btn">
+              Save Recipe
+            </button>
+            <button type="button" id="delete-recipe-btn">
+              Delete Recipe
+            </button>
+
+            <div id="save-confirmation" hidden>
+              <p>DONE! Recipe saved successfully!</p>
+              <button type="button" id="view-recipe-btn">View recipe</button>
+            </div>
+          </footer>
+        </div>
+
+        <div class="form-col">
+
+          <!-- METHOD -->
+          <section id="method-section">
+            <h2>Method</h2>
+            <label for="step">Step-by-step</label>
+            <input type="text" id="step">
+            <button type="button" id="add-step-btn">
+              Add Step
+            </button>
+            <ol id="out-method"></ol>
+          </section>
+
+          <!-- CATEGORIES -->
+          <section id="categories-section">
+            <h2>Categories</h2>
+            <p>Select one or more</p>
+            <output id="out-category"></output>
+
+            <div class="input-with-button">
+              <label for="create-category">Create a new category</label>
+              <input type="text" placeholder="e.g. savoury" id="create-category">
+              <button type="button" id="category-btn">+</button>
+            </div>
+          </section>
+        </div>
+      </form>
+    </section>
+
+
+    <!-- RECIPE CARD -->
+    <section class="view" id="recipe-card-section">
+
+      <header id="recipe-card-header">
+
+        <div id="recipe-card-heading">
+          <h1 id="recipe-card-title"></h1>
+
+          <div id="recipe-card-servings-calculator">
+            <span id="recipe-card-servings-calculator-title">Servings</span>
+
+            <span id="recipe-card-servings-calculator-calc">
+              <button type="button" id="decrease-servings">−</button>
+              <span id="current-servings"></span>
+              <button type="button" id="increase-servings">+</button>
+            </span>
+          </div>
+        </div>
+
+
+        <figure>
+          <img id="recipe-card-img" alt="">
+        </figure>
+      </header>
+
+      <div id="recipe-card-main">
+
+        <article id="recipe-card-method">
+          <h2>Method</h2>
+          <ol id="recipe-card-method-list"></ol>
+        </article>
+
+        <article id="recipe-card-ingredients">
+          <h2>Ingredients</h2>
+          <ul id="recipe-card-ingredients-list"></ul>
+        </article>
+
+      </div>
+
+      <footer id="recipe-card-footer">
+        <button type="button" id="edit-btn">Edit</button>
+      </footer>
+
+    </section>
+
+    <section class="view" id="thumbnails-section">
+      <header>
+        <h1 id="thumbnails-page-title"></h1>
+
+      </header>
+      <main id="thumbnails">
+
+      </main>
+      <footer>
+
+      </footer>
+    </section>
+
+    <ul id="menu"></ul>
+    <search></search>
+  </main>
+
+  <script src="app.js">
+  </script>
+
+</body>
+
+</html>
