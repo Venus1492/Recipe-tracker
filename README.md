@@ -41,7 +41,7 @@ This project gave me practical experience with:
 
 ## Live Demo
 
-[Add your Netlify URL here]
+https://recipe-tracker-9d1y.netlify.app/
 
 ## Installation
 
@@ -51,4 +51,8 @@ This project gave me practical experience with:
 
 ## Future improvements
 
-[Add any features you'd genuinely like to develop in the future.]
+1. Add more versatile edit capabilities for lists.
+2. A side scroll feature to swipe between recipe cards
+ 
+
+ 

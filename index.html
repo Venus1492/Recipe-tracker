@@ -12,7 +12,9 @@
 
   <main id="app">
 
-    <!-- RECIPE FORM -->
+    <!-- ======================================================
+         VIEW 1: RECIPE FORM
+         ====================================================== -->
     <section class="view" id="recipe-form-section">
 
       <header>
@@ -21,20 +23,20 @@
 
       <form action="#" id="recipe-form">
 
+        <!-- Name and servings (full width) -->
         <div id="recipe-details">
-
           <div class="field-row">
             <label for="recipe-name">Recipe name</label>
             <input type="text" id="recipe-name" required>
             <label for="servings">Servings</label>
             <input type="number" id="servings" min="1" required>
           </div>
-
         </div>
 
-        <!-- INGREDIENTS -->
-
+        <!-- LEFT COLUMN: ingredients, image, save buttons -->
         <div class="form-col">
+
+          <!-- Ingredients -->
           <section id="ingredients-section">
             <h2>Ingredients</h2>
             <label for="name">Name</label>
@@ -51,17 +53,18 @@
             <ul id="out-ingredients"></ul>
           </section>
 
-          <!-- IMAGE -->
+          <!-- Image -->
           <section id="image-section">
             <label for="recipe-img">Recipe image</label>
             <input type="file" id="recipe-img" accept="image/*">
           </section>
-          <footer id="save-button">
 
+          <!-- Save / delete -->
+          <footer id="save-button">
             <button type="submit" id="save-recipe-btn">
               Save Recipe
             </button>
-            <button type="button" id="delete-recipe-btn">
+            <button type="button" id="delete-recipe-btn" hidden>
               Delete Recipe
             </button>
 
@@ -70,11 +73,13 @@
               <button type="button" id="view-recipe-btn">View recipe</button>
             </div>
           </footer>
+
         </div>
 
+        <!-- RIGHT COLUMN: method, categories -->
         <div class="form-col">
 
-          <!-- METHOD -->
+          <!-- Method -->
           <section id="method-section">
             <h2>Method</h2>
             <label for="step">Step-by-step</label>
@@ -85,7 +90,7 @@
             <ol id="out-method"></ol>
           </section>
 
-          <!-- CATEGORIES -->
+          <!-- Categories -->
           <section id="categories-section">
             <h2>Categories</h2>
             <p>Select one or more</p>
@@ -97,12 +102,16 @@
               <button type="button" id="category-btn">+</button>
             </div>
           </section>
+
         </div>
+
       </form>
     </section>
 
 
-    <!-- RECIPE CARD -->
+    <!-- ======================================================
+         VIEW 2: RECIPE CARD
+         ====================================================== -->
     <section class="view" id="recipe-card-section">
 
       <header id="recipe-card-header">
@@ -120,7 +129,6 @@
             </span>
           </div>
         </div>
-
 
         <figure>
           <img id="recipe-card-img" alt="">
@@ -147,25 +155,24 @@
 
     </section>
 
+
+    <!-- ======================================================
+         VIEW 3: THUMBNAILS (all recipes / categories)
+         ====================================================== -->
     <section class="view" id="thumbnails-section">
       <header>
         <h1 id="thumbnails-page-title"></h1>
-
       </header>
-      <main id="thumbnails">
-
-      </main>
-      <footer>
-
-      </footer>
+      <div id="thumbnails"></div>
     </section>
 
+
+    <!-- Navigation (filled in by createMenu in app.js) -->
     <ul id="menu"></ul>
-    <search></search>
+
   </main>
 
-  <script src="app.js">
-  </script>
+  <script src="app.js"></script>
 
 </body>
 

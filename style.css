@@ -1,5 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap');
 
+/* ==========================================================
+   CONTENTS
+   1. Variables
+   2. Reset & base
+   3. Utilities (used by the JS)
+   4. Page layout & typography
+   5. Form
+   6. Buttons
+   7. Thumbnails
+   8. Recipe card
+   9. Navigation menu
+   10. Tablet / desktop (media queries - keep these last)
+   ========================================================== */
+
+
+/* ==========================================================
+   1. VARIABLES
+   ========================================================== */
 :root {
   --cream: #fbf6ee;
   --cream-dark: #f1e7d6;
@@ -15,6 +33,10 @@
   --nav-h: 89px;
 }
 
+
+/* ==========================================================
+   2. RESET & BASE
+   ========================================================== */
 * {
   box-sizing: border-box;
 }
@@ -33,7 +55,10 @@ body {
   padding-bottom: calc(var(--nav-h) + 24px);
 }
 
-/* ---------- Required by JS ---------- */
+
+/* ==========================================================
+   3. UTILITIES (required by the JS)
+   ========================================================== */
 .hidden {
   display: none;
 }
@@ -42,7 +67,10 @@ body {
   display: none !important;
 }
 
-/* ---------- Layout ---------- */
+
+/* ==========================================================
+   4. PAGE LAYOUT & TYPOGRAPHY
+   ========================================================== */
 #app {
   max-width: 1000px;
   margin: 0 auto;
@@ -88,7 +116,43 @@ h1::after {
   border-radius: 2px;
 }
 
-/* ---------- Forms ---------- */
+
+/* ==========================================================
+   5. FORM
+   ========================================================== */
+
+/* --- Form layout (mobile: one column, ordered with `order`) --- */
+#recipe-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* the column wrappers disappear on mobile */
+.form-col {
+  display: contents;
+}
+
+#ingredients-section {
+  order: 1;
+}
+
+#method-section {
+  order: 2;
+}
+
+#image-section {
+  order: 3;
+}
+
+#categories-section {
+  order: 4;
+}
+
+#save-button {
+  order: 5;
+}
+
+/* --- Form cards --- */
 form section,
 #recipe-details {
   background: var(--paper);
@@ -99,6 +163,7 @@ form section,
   box-shadow: var(--shadow);
 }
 
+/* --- Labels & inputs --- */
 label {
   display: block;
   margin: 12px 0 6px;
@@ -126,8 +191,6 @@ input[type="number"] {
   border-radius: 10px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-
 
 input[type="text"]:focus,
 input[type="number"]:focus {
@@ -164,14 +227,81 @@ input[type="checkbox"] {
   accent-color: var(--orange);
 }
 
-#ingredients-section p,
 #categories-section p {
   margin: 0 0 8px;
   color: var(--ink-soft);
   font-size: 0.9rem;
 }
 
-/* Lists built in the form */
+/* --- Two-column rows (label + input pairs side by side) --- */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  /* fills down each column first: label, input, then next column */
+  column-gap: 12px;
+  margin-top: 12px;
+}
+
+.field-row label {
+  margin-top: 0;
+}
+
+.field-row input {
+  min-width: 0;
+}
+
+/* --- Category creator (input + round "+" button) --- */
+.input-with-button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  padding-top: 1.5rem;
+}
+
+.input-with-button label {
+  grid-column: 1 / -1;
+  /* label spans both columns, so it sits on its own row */
+}
+
+.input-with-button input {
+  min-width: 0;
+}
+
+#category-btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+/* --- Category checkboxes (pills) --- */
+#out-category {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 14px;
+}
+
+#out-category label {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--orange-dark);
+  background: var(--orange-soft);
+  border-radius: 999px;
+}
+
+/* --- Lists built by the form (ingredients and steps added so far) --- */
 #out-ingredients,
 #out-method {
   margin: 14px 0 0;
@@ -199,42 +329,18 @@ input[type="checkbox"] {
   font-weight: 700;
 }
 
-.field-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto;
-  grid-auto-flow: column;
-  column-gap: 12px;
-  margin-top: 12px;
+/* --- Editable list rows (with the round delete button) --- */
+.editable-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
-.field-row label {
-  margin-top: 0;
-}
-
-.field-row input {
-  min-width: 0;
-}
-
-.input-with-button {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 10px;
-  padding-top: 1.5rem;
-}
-
-.input-with-button label {
-  grid-column: 1 / -1;
-  /* label spans both columns, so it sits on its own row */
-}
-
-.input-with-button input {
-  min-width: 0;
-}
-
-#category-btn {
-  width: 48px;
-  height: 48px;
+.editable-list-item>button {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
   padding: 0;
   align-self: start;
   display: grid;
@@ -242,32 +348,12 @@ input[type="checkbox"] {
   font-size: 1.3rem;
   line-height: 1;
   border-radius: 50%;
-
-}
-
-/* Category checkboxes */
-#out-category {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  margin-top: 14px;
-}
-
-#out-category label {
-  margin: 0;
-  padding: 6px 12px;
-  font-size: 0.85rem;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--orange-dark);
-  background: var(--orange-soft);
-  border-radius: 999px;
 }
 
 
-
-/* ---------- Buttons ---------- */
+/* ==========================================================
+   6. BUTTONS
+   ========================================================== */
 button {
   font: inherit;
   font-weight: 500;
@@ -299,7 +385,7 @@ button:focus-visible,
   margin-top: 14px;
 }
 
-
+/* solid (primary) buttons */
 #save-recipe-btn,
 #view-recipe-btn,
 #edit-btn {
@@ -315,6 +401,7 @@ button:focus-visible,
   border-color: var(--orange-dark);
 }
 
+/* save area */
 #save-button {
   margin-top: 8px;
 }
@@ -323,6 +410,10 @@ button:focus-visible,
   width: 100%;
   padding: 14px;
   font-size: 1.05rem;
+}
+
+#delete-recipe-btn {
+  margin-top: 7px;
 }
 
 #save-confirmation {
@@ -339,7 +430,10 @@ button:focus-visible,
   color: var(--orange-dark);
 }
 
-/* ---------- Thumbnails ---------- */
+
+/* ==========================================================
+   7. THUMBNAILS (recipes and categories)
+   ========================================================== */
 #thumbnails {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -402,6 +496,7 @@ button:focus-visible,
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
+/* "x" delete button on category thumbnails */
 .recipe-thumbnail>.delete-category-btn {
   position: absolute;
   top: 173px;
@@ -421,7 +516,10 @@ button:focus-visible,
   font-size: 12px;
 }
 
-/* ---------- Recipe card ---------- */
+
+/* ==========================================================
+   8. RECIPE CARD
+   ========================================================== */
 #recipe-card-section {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -430,8 +528,9 @@ button:focus-visible,
   overflow: hidden;
 }
 
+/* --- header: title, servings calculator, image --- */
 #recipe-card-header {
-  margin: 0 !important;
+  margin: 0;
 }
 
 #recipe-card-heading {
@@ -502,6 +601,7 @@ button:focus-visible,
   background: var(--cream-dark);
 }
 
+/* --- body: method and ingredients --- */
 #recipe-card-main {
   display: flex;
   flex-direction: column;
@@ -549,6 +649,7 @@ button:focus-visible,
   font-weight: 700;
 }
 
+/* --- footer --- */
 #recipe-card-footer {
   display: flex;
   justify-content: space-between;
@@ -557,12 +658,15 @@ button:focus-visible,
   border-top: 1px solid var(--line);
 }
 
-/* ---------- Navigation menu ---------- */
+
+/* ==========================================================
+   9. NAVIGATION MENU (mobile: bottom tab bar)
+   ========================================================== */
 #menu {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0px;
+  bottom: 0;
   z-index: 100;
   display: flex;
   justify-content: space-around;
@@ -602,53 +706,22 @@ button:focus-visible,
 #menu a:hover,
 #menu a:active {
   color: var(--orange);
-  background: var(--cream);
 }
 
-#recipe-form {
-  display: flex;
-  flex-direction: column;
-}
 
-.form-col {
-  display: contents;
-}
+/* ==========================================================
+   10. TABLET / DESKTOP
+   These must stay at the bottom so they override the
+   mobile styles above.
+   ========================================================== */
 
-/* wrappers disappear on mobile */
-
-#recipe-details {
-  order: 0;
-}
-
-#ingredients-section {
-  order: 1;
-}
-
-#method-section {
-  order: 2;
-}
-
-#image-section {
-  order: 3;
-}
-
-#categories-section {
-  order: 4;
-}
-
-#save-button {
-  order: 5;
-}
-
-/* ---------- Tablet / desktop ---------- */
+/* ---------- 600px and up ---------- */
 @media (min-width: 600px) {
   #thumbnails {
     grid-template-columns: repeat(3, 1fr);
   }
 
   #recipe-card-heading {
-    flex-direction: row;
-    justify-content: space-between;
     align-items: center;
   }
 
@@ -657,7 +730,10 @@ button:focus-visible,
   }
 }
 
+/* ---------- 900px and up ---------- */
 @media (min-width: 900px) {
+
+  /* page */
   body {
     padding-bottom: 40px;
   }
@@ -670,6 +746,7 @@ button:focus-visible,
     font-size: 2.4rem;
   }
 
+  /* menu moves to a top bar */
   #menu {
     top: 0;
     bottom: auto;
@@ -684,6 +761,7 @@ button:focus-visible,
 
   #menu li {
     flex: 0 0 auto;
+    transform: none;
   }
 
   #menu a {
@@ -691,44 +769,13 @@ button:focus-visible,
     font-size: 0.85rem;
   }
 
+  /* thumbnails */
   #thumbnails {
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
   }
 
-  #recipe-details,
-  #save-button {
-    grid-column: 1 / -1;
-  }
-
-  #save-recipe-btn {
-    width: auto;
-    min-width: 220px;
-  }
-
-  #recipe-card-main {
-    flex-direction: row;
-    gap: 40px;
-    padding: 32px 28px;
-  }
-
-  #recipe-card-ingredients {
-    order: 0;
-    flex: 0 0 34%;
-  }
-
-  #recipe-card-method {
-    flex: 1;
-  }
-
-  #recipe-card-heading {
-    padding: 28px 28px 18px;
-  }
-
-  #recipe-card-footer {
-    padding: 18px 28px 24px;
-  }
-
+  /* form: two columns (name/servings spans both, then left and right column) */
   #recipe-form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -746,33 +793,29 @@ button:focus-visible,
     min-width: 0;
   }
 
+  /* categories grows to fill its column so its bottom lines up with the left column */
   #categories-section {
     flex: 1;
   }
 
-  #save-recipe-btn {
-    width: 100%;
+  /* recipe card: method left, ingredients right */
+  #recipe-card-heading {
+    padding: 28px 28px 18px;
   }
-}
 
-.editable-list-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+  #recipe-card-main {
+    flex-direction: row;
+    gap: 40px;
+    padding: 32px 28px;
+  }
 
-.editable-list-item>button {
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  align-self: start;
-  display: grid;
-  place-items: center;
-  font-size: 1.3rem;
-  line-height: 1;
-  border-radius: 50%;
-}
+  #recipe-card-ingredients {
+    order: 0;
+    /* NOTE: `flex` is overridden by `#recipe-card-main article` (more specific), so the 34% has no effect */
+    flex: 0 0 34%;
+  }
 
-#delete-recipe-btn {
-  margin-top: 7px;
+  #recipe-card-footer {
+    padding: 18px 28px 24px;
+  }
 }
